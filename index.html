@@ -3,100 +3,103 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ASHISH AI - Personal Assistant</title>
+    <title>ASHISH AI – Personal Assistant</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="dark-mode">
-    <!-- Sidebar (Chat History) -->
-    <aside class="sidebar" id="sidebar">
-        <div class="sidebar-header">
-            <h2><i class="fas fa-robot"></i> ASHISH AI</h2>
-            <button id="close-sidebar" class="icon-btn mobile-only"><i class="fas fa-times"></i></button>
-        </div>
-        <button id="new-chat-btn" class="new-chat-btn">
-            <i class="fas fa-plus"></i> नई बातचीत (New Chat)
-        </button>
-        <div class="history-list" id="history-list">
-            <!-- पुरानी चैट यहाँ दिखेंगी -->
-        </div>
-        <div class="sidebar-footer">
-            <button id="theme-toggle" class="footer-btn">
-                <i class="fas fa-sun"></i> <span>Light Mode</span>
-            </button>
-            <button id="settings-btn" class="footer-btn">
-                <i class="fas fa-cog"></i> <span>API Settings</span>
-            </button>
-        </div>
-    </aside>
-
-    <!-- Main Chat Area -->
-    <main class="main-content">
-        <header class="top-bar">
-            <button id="open-sidebar" class="icon-btn"><i class="fas fa-bars"></i></button>
-            <div class="brand-info">
-                <h1>ASHISH AI <span class="version">v1.0</span></h1>
-                <span class="status" id="api-status">API Key सेट नहीं है</span>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="dot"></span>
+                <h1>ASHISH AI</h1>
             </div>
-            <button id="clear-chat" class="icon-btn" title="चैट साफ करें"><i class="fas fa-trash"></i></button>
+            <button id="themeToggle" class="icon-btn" title="Theme बदलें">☀️</button>
         </header>
 
-        <div class="chat-container" id="chat-container">
-            <div class="welcome-screen" id="welcome-screen">
-                <div class="logo-circle"><i class="fas fa-sparkles"></i></div>
-                <h2>नमस्ते आशीष!</h2>
-                <p>मैं <strong>ASHISH AI</strong> हूँ। हिंदी या अंग्रेजी में कुछ भी पूछें, या माइक बटन दबाकर बोलें।</p>
-                <div class="quick-prompts">
-                    <button onclick="sendQuickPrompt('मुझे आज के लिए एक मोटिवेशनल शायरी सुनाओ।')">मोटिवेशनल शायरी</button>
-                    <button onclick="sendQuickPrompt('इंग्लिश में बात करने की प्रैक्टिस कराओ।')">English Practice</button>
-                    <button onclick="sendQuickPrompt('आज का मौसम और रूटीन कैसे प्लान करूँ?')">रूटीन प्लान</button>
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="chatTab">💬 AI चैट</button>
+            <button class="tab-btn" data-tab="kbTab">📚 Knowledge Base</button>
+            <button class="tab-btn" data-tab="settingsTab">⚙️ सेटिंग्स</button>
+        </nav>
+
+        <!-- Tab 1: AI Chat Interface -->
+        <main id="chatTab" class="tab-content active">
+            <div id="chatMessages" class="chat-box">
+                <div class="message bot">
+                    नमस्ते आशीष! मैं आपका <b>ASHISH AI</b> हूँ। मुझसे कोई भी सवाल पूछें—मैं आपके <b>Knowledge Base</b> में सेव की गई जानकारी से खोजकर जवाब दूँगा।
                 </div>
             </div>
-        </div>
-
-        <div class="input-area">
-            <div class="input-box">
-                <button id="voice-btn" class="icon-btn voice-btn" title="बोलकर पूछें">
-                    <i class="fas fa-microphone"></i>
-                </button>
-                <textarea id="user-input" rows="1" placeholder="अपना सवाल यहाँ लिखें (हिंदी / English)..."></textarea>
-                <button id="send-btn" class="send-btn" title="भेजें">
-                    <i class="fas fa-paper-plane"></i>
-                </button>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="यहाँ अपना सवाल लिखें...">
+                <button id="sendBtn" class="primary-btn">भेजें</button>
             </div>
-            <p class="disclaimer">ASHISH AI v1.0 | ₹0 बजट प्रोजेक्ट | API Key केवल आपके फोन में सुरक्षित रहती है।</p>
-        </div>
-    </main>
+        </main>
 
-    <!-- Settings Modal (API Key के लिए) -->
-    <div class="modal" id="settings-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-key"></i> AI सेटिंग्स</h3>
-                <button id="close-modal" class="icon-btn"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="modal-body">
-                <label for="api-provider">AI मॉडल चुनें:</label>
-                <select id="api-provider">
-                    <option value="gemini">Google Gemini (मुफ्त Key)</option>
-                    <option value="groq">Groq - Llama 3 (सबसे तेज़ और मुफ्त)</option>
+        <!-- Tab 2: Knowledge Base Manager -->
+        <section id="kbTab" class="tab-content">
+            <!-- Add / Edit Form -->
+            <div class="card">
+                <h2 id="formTitle">➕ नई जानकारी जोड़ें</h2>
+                <input type="hidden" id="editId">
+                
+                <label>शीर्षक / सवाल (Title)</label>
+                <input type="text" id="kbTitle" placeholder="उदा: भारत का इतिहास">
+
+                <label>कैटेगरी (Category)</label>
+                <select id="kbCategory">
+                    <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+                    <option value="इतिहास">इतिहास</option>
+                    <option value="टेक्नोलॉजी">टेक्नोलॉजी</option>
+                    <option value="पढ़ाई / नोट्स">पढ़ाई / नोट्स</option>
+                    <option value="अन्य">अन्य</option>
                 </select>
 
-                <label for="api-key-input">अपनी मुफ्त API Key डालें:</label>
-                <input type="password" id="api-key-input" placeholder="यहाँ API Key पेस्ट करें...">
-                <p class="help-text">
-                    <strong>सुरक्षा नोट:</strong> आपकी API Key कहीं भी अपलोड नहीं होती। यह सिर्फ आपके मोबाइल ब्राउज़र में सेव रहती है।<br><br>
-                    <strong>मुफ्त Key कहाँ से लें?</strong><br>
-                    • Gemini के लिए: <code>aistudio.google.com</code><br>
-                    • Groq के लिए: <code>console.groq.com</code>
+                <label>AI से मिली जानकारी यहाँ पेस्ट करें (Paste AI Response)</label>
+                <textarea id="kbContent" rows="4" placeholder="ChatGPT या Gemini से कॉपी किया गया जवाब यहाँ पेस्ट करें..."></textarea>
+
+                <div class="form-actions">
+                    <button id="saveKbBtn" class="primary-btn">💾 सेव करें</button>
+                    <button id="cancelEditBtn" class="secondary-btn hidden">रद्द करें</button>
+                </div>
+            </div>
+
+            <!-- Search & Filter -->
+            <div class="search-bar">
+                <input type="text" id="searchKb" placeholder="🔍 सेव की गई जानकारी खोजें...">
+                <select id="filterCategory">
+                    <option value="All">सभी कैटेगरी</option>
+                    <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
+                    <option value="इतिहास">इतिहास</option>
+                    <option value="टेक्नोलॉजी">टेक्नोलॉजी</option>
+                    <option value="पढ़ाई / नोट्स">पढ़ाई / नोट्स</option>
+                    <option value="अन्य">अन्य</option>
+                </select>
+            </div>
+
+            <!-- Saved Knowledge List -->
+            <div id="kbList" class="kb-list"></div>
+        </section>
+
+        <!-- Tab 3: Settings & Backup -->
+        <section id="settingsTab" class="tab-content">
+            <div class="card">
+                <h2>⚙️ सेटिंग्स और जानकारी</h2>
+                <p class="info-text">
+                    यह वर्ज़न <b>₹0 बजट</b> पर आपके मोबाइल/ब्राउज़र के <b>LocalStorage</b> में काम करता है। इसके लिए किसी Paid API Key की ज़रूरत नहीं है।
                 </p>
+                <div class="stats-box">
+                    कुल सेव की गई जानकारी: <strong id="totalKbCount">0</strong>
+                </div>
+                <div class="settings-actions">
+                    <button id="exportBtn" class="secondary-btn">📥 बैकअप डाउनलोड करें (JSON)</button>
+                    <button id="clearChatBtn" class="secondary-btn">🧹 चैट साफ करें</button>
+                </div>
             </div>
-            <div class="modal-footer">
-                <button id="save-settings" class="primary-btn">सेव करें</button>
-            </div>
-        </div>
+        </section>
     </div>
 
-    <script src="script.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
